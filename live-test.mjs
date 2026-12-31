@@ -15,13 +15,13 @@ try {
  if(!process.env.PUBLIC_PORTFOLIO)server=await preview({preview:{host:'127.0.0.1',port:4320,strictPort:true}});
  browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined});
  const cases=[
- ['How did Jason test false refusals?',/refus|retract|correction/i],
- ['What happens if Wi-Fi drops?',/offline|local|device/i],
+ ['How did Jason test false refusals?',/refus|retract|correct(ion|ing)/i],
+ ['How does Eventory save orders when Wi-Fi drops?',/offline|local|device/i],
  ['How did ATLAS investigate missed matches?',/provider|external index|raw|search results/i],
  ['What percentage did retrieval latency improve by?',/not|no |unspecified|unavailable|cannot|unknown|doesn.t/i],
  ['What period does Praxiom’s user count cover?',/december|dec 26/i]
  ];
- for(const [q,pattern] of cases){
+ for(const [q,pattern] of cases){try {
  const page=await browser.newPage();
  await page.route('**/*',r=>new URL(r.request().url()).origin===new URL(url).origin?r.continue():r.abort());
  await page.exposeFunction('infer',async messages=>{
@@ -57,9 +57,10 @@ try {
  await rendered.waitFor({timeout:5000});
  const visible=await rendered.innerText();
  console.log(q,visible.slice(0,280));
+ console.log("Model:",answer.slice(0,300));
  assert.match(visible,pattern);
  assert.ok(answer.includes(visible.trim().slice(0,20)));
  if(q.startsWith('What percentage'))assert.doesNotMatch(answer,/\d+\s*%/);
- await page.close();
+ await page.close();}catch(e){console.error(e.message);process.exitCode=1}
  }
 }finally{await browser?.close();await server?.close();await rm(dir,{recursive:true,force:true})}

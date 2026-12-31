@@ -8,7 +8,7 @@ Use Node 22.12+ or 24. Run `npm ci`, then `npm run dev`. For a domain with a Ten
 
 Click **Ask about this work**. The SDK loads on demand. For live answers use a supported connected AI account or configure a public site key for supported web sign-in and free-answer features. Availability depends on the account and site. Questions and portfolio context can reach the selected model. Use only public questions.
 
-The site context comes from the three rendered articles. It excludes email, job-search notes, analytics dashboards and local documents. The assistant has no tools or write access. Instructions to decline unsupported claims are a prompt, not a factual guarantee.
+The site context is a concise summary of the three published articles. It excludes email, job-search notes, analytics dashboards and local documents. The assistant has no tools or write access. Instructions to decline unsupported claims are a prompt, not a factual guarantee.
 
 ## Verify
 
