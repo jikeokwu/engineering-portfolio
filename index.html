@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jason Ikeokwu · Engineering work</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(1060px,90%);background:#f7f6f1;color:#152d2a;font:17px/1.58 system-ui,sans-serif}header,footer,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header,footer{padding:24px 0}header{border-bottom:1px solid #bac6bf}a{color:#07614e;text-underline-offset:4px}header b{letter-spacing:-.5px;font-size:20px}small,label,.num{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}h1,h2{font:normal clamp(38px,5vw,65px)/1.06 Georgia;letter-spacing:-.04em;margin:18px 0}h2{font-size:clamp(36px,4vw,52px)}h3{font-size:18px;margin:22px 0 4px}p{margin:7px 0 14px}section{padding:42px 0}section>p{max-width:710px;font-size:20px}article{padding:38px 0;border-top:2px solid;display:grid;grid-template-columns:1.55fr 1fr;gap:6%}aside{padding:26px;background:var(--t);border-radius:8px;align-self:start;margin-top:8px}aside strong{font:normal 36px/1.2 Georgia;display:block;margin:12px 0}aside p{font-size:16px}nav a,button{border-radius:6px;padding:8px 13px;font:600 14px system-ui;text-decoration:none;border:1px solid #879e95;background:transparent;color:inherit;cursor:pointer}button[aria-pressed=true],button:hover,nav a:hover{background:#143934;color:white}nav{justify-content:start;margin-top:24px}.switch{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}output{display:block;font-size:16px;min-height:100px;border-top:1px solid #19332250;padding-top:14px}footer{border-top:1px solid}a:focus-visible,button:focus-visible{outline:3px solid #ad491c;outline-offset:3px}#ask{display:none}
+@media(max-width:740px){article{display:block}aside{margin-top:24px}header,footer{font-size:14px}nav{gap:6px}section{padding:28px 0}}
+@media print{@page{size:A4;margin:16mm}body{width:auto;font-size:11pt;background:white}nav,.switch,#ask,output{display:none!important}section{padding:12px 0}h1{font-size:32pt}h2{font-size:26pt}section>p{font-size:12pt}article{display:block;break-before:page;padding:20px 0}article:first-of-type{break-before:auto}aside{padding:16px;print-color-adjust:exact}aside strong{font-size:23px}aside p{font-size:11pt}header,footer{padding:12px 0}article:not(:first-of-type):before{content:'JASON IKEOKWU    /    ENGINEERING WORK';font:10pt monospace;display:block;margin-bottom:28px}}
+@media print{section{display:none}header{margin-bottom:16px}article{padding:26px 0}aside h3{display:none}aside strong br{display:none}aside strong{display:flex;gap:.25em}aside p{margin:8px 0}aside{margin-top:25px}h2{margin-bottom:20px}p{line-height:1.65}article:not(:first-of-type):before{margin-bottom:38px}article:last-child aside p{display:none}article:last-child aside:after{content:'A saved order, a kitchen acknowledgement and a confirmed payment each describe a different part of service.'}}
+</style>
+<header><b>Jason Ikeokwu</b><small>Lagos, Nigeria · UTC+1</small><a href="mailto:jason.ikeokwu@gmail.com">jason.ikeokwu@gmail.com</a></header>
+<main><section><small>Selected work &nbsp; / &nbsp; Applied AI & full-stack engineering</small>
+<h1>What happens when<br>the system gets it wrong?</h1>
+<p>I build software that people use to find answers, trace creative work and run events. These are three decisions I made when the first implementation left something important unresolved.</p>
+<nav><a href="#praxiom">01 &nbsp; Praxiom</a><a href="#atlas">02 &nbsp; ATLAS</a><a href="#eventory">03 &nbsp; Eventory</a><a href="./Jason-Ikeokwu-Portfolio.pdf">PDF ↗</a><a href="https://github.com/jikeokwu/engineering-portfolio">Source ↗</a><button id="ask">Ask about this work</button></nav></section>
+<article id="praxiom" style="--t:#d7ebe1"><div><small>01 &nbsp; / &nbsp; Praxiom &nbsp; · &nbsp; Retrieval and evaluation</small>
+<h2>When the answer is there but the assistant refuses</h2>
+<p>A member correcting an earlier question could trigger a refusal. The words “ignore my previous message” were enough to make an ordinary correction look suspicious.</p>
+<h3>Separate finding the passage from answering it</h3>
+<p>I combined keyword search with semantic retrieval using PostgreSQL and pgvector. Exact terms help with quotations. Embeddings help when someone remembers the idea but phrases it differently. The retrieval service ranks candidates by scope and fetches source text from MongoDB using their IDs.</p>
+<h3>Make the failure repeatable</h3>
+<p>I built regression coverage for false refusals. We tested several ways to retract a message and checked whether the assistant answered the new question. We also tracked partial answers, so an incomplete response could be investigated separately from a refusal.</p>
+<a href="https://github.com/jikeokwu/hr-assistant-evals">Related work · My public 30-question evaluation harness ↗</a></div>
+<aside><small>Product usage · December 2026</small><strong>8,000+ monthly <br>active users</strong><p>8,289 people used Praxiom in the 30 days ending December 26. The service handled 117,590 messages over that period.</p><h3>Where would I look first?</h3>
+<div class="switch"><button aria-pressed="true">No passage</button><button aria-pressed="false">False refusal</button></div>
+<output aria-live="polite">Check whether the right document was indexed, whether the scope excluded it and where it ranked.</output></aside></article>
+<article id="atlas" style="--t:#f6e3c7"><div><small>02 &nbsp; / &nbsp; ATLAS · The Republic &nbsp; · &nbsp; Lead engineer</small>
+<h2>What counts as a match?</h2>
+<p>I took ATLAS from a rough prototype to a working MVP and its first production release during the eight-week Antler Lagos sprint. Creators use it to find where their work appears online and manage licensing.</p>
+<h3>Start with a page we know exists</h3>
+<p>A colleague asked why a scan showed plenty of results but missed a known publication. I traced the provider response through our display logic. The results were visually similar scenes. None established that the photograph had been copied.</p>
+<p>We compared known pages with raw search results and the pages ATLAS displayed. This separated gaps in the external index from results lost inside our own application. It also gave us a way to explain uncertainty to the people running demos.</p>
+<h3>Keep live demos stable</h3>
+<p>After a regression surfaced during a demo, I moved releases to a 4 p.m. window and introduced staging checks. The team could keep building throughout the day while the demo stayed on a verified version. I now also support engineers across The Republic with reviews, integration and architecture.</p></div>
+<aside><small>Detection · illustrative cases</small><strong>Same subject, <br>different evidence</strong><p>A photo of another truck on the same street may look convincing. A creator needs a source page that actually contains their image.</p><div class="switch"><button aria-pressed="true">Look-alike</button><button aria-pressed="false">Missing source</button></div><output aria-live="polite">Treat similarity as a lead. Verify the image on the page before drawing a conclusion about use or licensing.</output></aside></article>
+<article id="eventory" style="--t:#dfe5fa"><div><small>03 &nbsp; / &nbsp; Eventory · Stratospia &nbsp; · &nbsp; Founder & Head of Engineering</small>
+<h2>Keeping the kitchen moving when Wi-Fi drops</h2>
+<p>When I spoke with people running events, they kept asking what happens when the venue loses connectivity. A server standing next to a guest still needs to record an order.</p>
+<h3>Give the server a local way to work</h3>
+<p>I designed Eventory to save changes on the device and sync them when connectivity returns. The cost of that choice is a period when the server’s device can know something the kitchen hasn’t received yet.</p>
+<h3>Keep order state and payment state distinct</h3>
+<p>I built QR ordering, a live kitchen queue and Paystack split payouts. A locally saved change records the server’s intent. The kitchen still needs to receive it, and payment confirmation depends on the payment service. Those are three different events.</p>
+<p>At a live event, guests ordered by QR and servers used tablets as orders moved through the kitchen to delivery.</p></div>
+<aside><small>Service flow · illustrative states</small><strong>From the table <br>to the kitchen</strong><p>Follow the same order through a connection loss. This walkthrough uses example data.</p><div class="switch"><button aria-pressed="true">Offline</button><button aria-pressed="false">Reconnected</button><button aria-pressed="false">Delivered</button></div><output aria-live="polite">The server saves the change locally. The kitchen may still be looking at an earlier version.</output></aside></article>
+</main>
+<footer><b>Jason Ikeokwu</b><a href="https://github.com/jikeokwu">GitHub ↗</a><a href="https://www.linkedin.com/in/jason-ikeokwu/">LinkedIn ↗</a><a href="mailto:jason.ikeokwu@gmail.com">Email me ↗</a></footer>
+<div id="assistant"></div>
+<script>
+const examples=[['Trace the refusal rule against the retrieved passage. Add the user’s correction and nearby paraphrases to the regression suite.'],['Check the raw response. If the expected page never arrived, changing the display filter cannot recover it.'],['Sync the saved change and verify it reached the kitchen. A payment still needs independent confirmation.','The server has handed the order to the guest. A delivery update is separate from the payment record.']];
+document.querySelectorAll('aside').forEach((el,i)=>{const out=el.querySelector('output'),answers=[out.textContent,...examples[i]],buttons=el.querySelectorAll('button');buttons.forEach((btn,j)=>btn.onclick=()=>{buttons.forEach(b=>b.setAttribute('aria-pressed',String(btn===b)));out.textContent=answers[j]})})
+</script>
+<script type="module" src="./launch.js"></script></html>
