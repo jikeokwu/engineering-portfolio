@@ -5,3 +5,6 @@ btn.onclick=async()=>{
  try{const {mount}=await import('./connect.jsx');mount();btn.style.display='none'}
  catch{btn.disabled=false;btn.textContent='Chat unavailable · retry'}
 }
+// OpenRouter can return without state. The SDK checks for a pending sign-in.
+const params = new URLSearchParams(location.search);
+if (params.has('code') || params.has('error')) btn.click();
